@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}
+
+model Treatment {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  category    String
+  description String
+  durationMin Int
+  /// Prezzo in centesimi di euro, per evitare errori di arrotondamento
+  priceCents  Int
+  active      Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  bookings    Booking[]
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  treatment   Treatment     @relation(fields: [treatmentId], references: [id])
+  treatmentId String
+  /// Inizio e fine dell'appuntamento, salvati in UTC
+  startsAt    DateTime
+  endsAt      DateTime
+  name        String
+  phone       String
+  email       String
+  notes       String?
+  status      BookingStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+
+  @@index([startsAt])
+}

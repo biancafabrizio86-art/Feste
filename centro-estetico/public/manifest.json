@@ -1,0 +1,13 @@
+{
+  "name": "Iris Centro Estetico",
+  "short_name": "Iris",
+  "description": "Prenota i tuoi trattamenti online",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F4",
+  "theme_color": "#5E4B8B",
+  "lang": "it",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

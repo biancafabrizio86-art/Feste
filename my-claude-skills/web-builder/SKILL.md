@@ -41,6 +41,11 @@ Se il progetto esistente usa scelte diverse, segui il progetto, non questa tabel
    testi dell'interfaccia in italiano, stati di caricamento, vuoto ed errore sempre gestiti.
 6. **Verifica.** Prima di chiudere esegui `npm run lint` e `npm run build`. Se una delle
    due fallisce, correggi; non dichiarare il lavoro finito con la build rotta.
+   La build non basta: avvia il sito (`next start`) su un Postgres locale e percorri nel
+   browser (Playwright) il flusso principale, sia a larghezza desktop sia emulando un
+   telefono, controllando che `document.documentElement.scrollWidth` non superi la
+   larghezza dello schermo. Prima di riavviare il server dopo una nuova build, spegni il
+   processo `next-server` precedente, altrimenti serve file vecchi.
 7. **Deploy.** Ricorda all'utente quali variabili d'ambiente vanno impostate su Vercel
    (`DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, più eventuali nuove) e se serve
    lanciare le migrazioni sul database di produzione.
@@ -53,6 +58,14 @@ Se il progetto esistente usa scelte diverse, segui il progetto, non questa tabel
 - Non modificare a mano i file in `src/generated/prisma`: si rigenerano.
 - Importi e prezzi formattati in euro con `Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" })`.
 - Modifiche piccole e mirate: niente refactor non richiesti.
+- In `src/lib/prisma.ts` scegli l'adapter dall'URL: `PrismaNeonHttp` se contiene
+  `neon.tech`, altrimenti `PrismaPg`, così lo stesso codice gira su Neon e in locale.
+- Date e orari: salva in UTC, mostra e calcola in `Europe/Rome` (ora legale inclusa).
+- In `globals.css` metti sempre `fieldset { min-width: 0 }`: senza, un contenuto a
+  scorrimento orizzontale dentro un fieldset allarga tutta la pagina su mobile.
+- `scroll-behavior: smooth` solo dentro `@media (prefers-reduced-motion: no-preference)`.
+- Dati di esempio (nome, indirizzo, contatti, orari) raccolti in un unico file di
+  configurazione, così il cliente li sostituisce senza toccare i componenti.
 
 ## Output atteso
 
